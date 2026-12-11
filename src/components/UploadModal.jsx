@@ -194,11 +194,11 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
       onClick={handleCancel}
     >
       <div
-        className="w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200"
+        className="w-full max-w-lg gradient-border shadow-2xl shadow-black/60 p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200 inset-glow"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -209,7 +209,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
           type="button"
           onClick={handleCancel}
           disabled={uploading}
-          className="absolute top-5 right-5 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="absolute top-5 right-5 inline-flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold text-slate-400 bg-white/[0.06] border border-white/[0.08] hover:bg-white/[0.1] hover:text-white transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Cancel"
         >
           <X size={16} />
@@ -232,7 +232,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
               className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
                 isDragOver
                   ? 'border-indigo-500 bg-indigo-500/10'
-                  : 'border-slate-800 bg-slate-950/50 hover:border-indigo-500/60 hover:bg-slate-950/80'
+                  : 'border-white/[0.08] bg-black/30 hover:border-indigo-500/50 hover:bg-black/50'
               }`}
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => {
@@ -284,7 +284,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
                 FILE PREVIEW
             ========================================== */}
             {file && (
-              <div className="flex items-center justify-between gap-3 p-3 mt-3 rounded-xl bg-slate-950 border border-slate-800">
+              <div className="flex items-center justify-between gap-3 p-3 mt-3 rounded-xl bg-black/40 border border-white/[0.07]">
                 <div className="flex items-center gap-3 overflow-hidden">
 
                   <FileText
@@ -331,7 +331,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
 
             <input
               type="text"
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all"
+              className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
               placeholder="e.g. Unit 3 Trees & Graphs Comprehensive Notes"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -348,7 +348,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
             </label>
 
             <select
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-all cursor-pointer"
+              className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
               value={selectedBranch}
               onChange={(e) => {
                 setSelectedBranch(e.target.value);
@@ -379,7 +379,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
               </label>
 
               <select
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
                 value={semester}
                 onChange={(e) => {
                   setSemester(e.target.value);
@@ -405,7 +405,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
               </label>
 
               <select
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
                 value={subjectId}
                 onChange={(e) =>
                   setSubjectId(e.target.value)
@@ -456,7 +456,7 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
           ========================================== */}
           <button
             type="submit"
-            className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white btn-glow active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={uploading}
           >
             <CheckCircle2 size={18} />

@@ -36,8 +36,8 @@ export const SemesterFilter = ({
               key={sem.value}
               className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
                 isActive
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-md shadow-indigo-500/25 border border-transparent'
-                  : 'bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200 hover:bg-slate-800/80 hover:border-slate-700'
+                  ? 'btn-glow text-white font-semibold border border-transparent'
+                  : 'bg-white/[0.04] text-slate-500 border border-white/[0.07] hover:text-slate-200 hover:bg-white/[0.07] hover:border-white/[0.12]'
               }`}
               onClick={() => handleClick(sem.value)}
             >

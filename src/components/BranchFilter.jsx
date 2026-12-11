@@ -38,12 +38,12 @@ export const BranchFilter = ({
         <button
           className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-2 ${
             !selectedBranch
-              ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-md shadow-indigo-500/25 border border-transparent'
-              : 'bg-slate-900/80 text-slate-400 border border-slate-800 hover:text-slate-200 hover:bg-slate-800/80 hover:border-slate-700'
+              ? 'btn-glow text-white font-semibold border border-transparent'
+              : 'bg-white/[0.04] text-slate-500 border border-white/[0.07] hover:text-slate-200 hover:bg-white/[0.07] hover:border-white/[0.12]'
           }`}
           onClick={() => handleClick('')}
         >
-          <span className="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span className="w-2 h-2 rounded-full bg-slate-500"></span>
           <span>All Branches</span>
         </button>
 
@@ -55,15 +55,15 @@ export const BranchFilter = ({
               key={b.id}
               className={`whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-2 border ${
                 isActive
-                  ? 'bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-500/30 border-indigo-400 ring-2 ring-indigo-400/30'
-                  : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:bg-slate-800/80 hover:border-slate-700'
+                  ? 'btn-glow text-white font-semibold border-transparent ring-1 ring-indigo-500/40'
+                  : 'bg-white/[0.04] text-slate-500 border-white/[0.07] hover:text-slate-200 hover:bg-white/[0.07] hover:border-white/[0.12]'
               }`}
               onClick={() => handleClick(b.code)}
               title={b.description}
             >
               <span
                 className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-300'
+                  isActive ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-slate-400'
                 }`}
               >
                 {b.code}

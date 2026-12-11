@@ -10,6 +10,7 @@ import { NotesGrid } from './components/NotesGrid';
 import { UploadModal } from './components/UploadModal';
 import { AuthModal } from './components/AuthModal';
 import { SplashScreen } from './components/SplashScreen';
+import { AiTutor } from './components/AiTutor';
 import { getBranchInfo } from './constants/branches';
 
 export const App = () => {
@@ -32,6 +33,7 @@ export const App = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [authTab, setAuthTab] = useState('login');
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [isAiOpen, setIsAiOpen] = useState(false);
 
   // Load subjects
   useEffect(() => {
@@ -135,20 +137,21 @@ export const App = () => {
   });
 
   return (
-    <div className="min-h-screen relative bg-[#090D16] text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+    <div className="min-h-screen relative bg-[#060B14] text-slate-200 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
       {/* Splash Screen on Initial Page Load & Refresh (2500ms duration) */}
       {showSplash && (
         <SplashScreen duration={2500} onFinish={() => setShowSplash(false)} />
       )}
 
-      {/* Ambient background glows */}
-      <div className="fixed -top-40 -left-40 w-96 sm:w-[500px] h-96 sm:h-[500px] bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
-      <div className="fixed top-1/3 -right-40 w-96 sm:w-[550px] h-96 sm:h-[550px] bg-purple-600/10 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+      {/* Ambient background glows — richer and deeper */}
+      <div className="fixed -top-60 -left-60 w-[600px] h-[600px] bg-indigo-700/12 rounded-full blur-[180px] pointer-events-none -z-10"></div>
+      <div className="fixed top-1/2 -right-60 w-[650px] h-[650px] bg-purple-700/8 rounded-full blur-[200px] pointer-events-none -z-10"></div>
+      <div className="fixed bottom-0 left-1/3 w-[500px] h-[400px] bg-cyan-700/5 rounded-full blur-[160px] pointer-events-none -z-10"></div>
 
       {/* Navigation Header */}
       <Header
         onOpenAuth={handleOpenAuth}
-        onOpenUpload={handleOpenUpload}
+        onOpenAi={() => setIsAiOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />
@@ -215,12 +218,20 @@ export const App = () => {
         }}
       />
 
+      <AiTutor isOpen={isAiOpen} onClose={() => setIsAiOpen(false)} />
+
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md py-10 text-center relative z-10 mt-20">
+      <footer className="border-t border-white/5 bg-[#070D1A]/90 backdrop-blur-xl py-10 text-center relative z-10 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-2">
-          <h4 className="text-base font-semibold text-slate-200">
-            EduNotes Rcpit
-          </h4>
+          <div className="flex items-center gap-2 mb-1">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <span className="text-white text-[10px] font-bold">E</span>
+            </div>
+            <h4 className="text-sm font-bold text-slate-300">
+              Edu<span className="text-gradient">Notes Rcpit</span>
+            </h4>
+          </div>
+          <p className="text-xs text-slate-600">College Academic Resource &amp; Notes Platform</p>
         </div>
       </footer>
     </div>

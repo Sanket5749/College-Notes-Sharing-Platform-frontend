@@ -113,7 +113,7 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
   };
 
   return (
-    <div className="rounded-2xl p-5 sm:p-6 bg-slate-900/70 border border-slate-800/90 backdrop-blur-md hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+    <div className="rounded-2xl p-5 sm:p-6 glass-card hover:-translate-y-2 transition-all duration-250 flex flex-col justify-between inset-glow animate-fade-in-up">
       <div>
         {/* Top Badges */}
         <div className="flex items-center justify-between gap-2 mb-4">
@@ -132,13 +132,13 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
               {branchBadge.code}
             </span>
             <span
-              className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60 truncate max-w-[130px]"
+              className="px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/[0.06] text-slate-300 border border-white/[0.08] truncate max-w-[130px]"
               title={subjectObj.name || 'General'}
             >
               {subjectObj.name || 'General'}
             </span>
           </div>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/15 text-red-400 border border-red-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-red-500/15 text-red-400 border border-red-500/25 shrink-0">
             <FileText size={12} />
             PDF
           </span>
@@ -152,27 +152,27 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
           >
             {note.title}
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-500 line-clamp-2 leading-relaxed">
             {note.description || 'No additional description provided.'}
           </p>
         </div>
 
         {/* Meta Row */}
-        <div className="flex items-center gap-4 text-xs text-slate-400 py-3 border-t border-slate-800/60 mb-4">
+        <div className="flex items-center gap-4 text-xs text-slate-500 py-3 border-t border-white/[0.05] mb-4">
           <span className="inline-flex items-center gap-1.5">
-            <Calendar size={13} className="text-slate-500" />
+            <Calendar size={13} className="text-slate-600" />
             {formatDate(note.created_at)}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <ArrowDownToLine size={13} className="text-slate-500" />
+            <ArrowDownToLine size={13} className="text-slate-600" />
             {downloadCount} downloads
           </span>
-          <span className="ml-auto text-slate-500 font-mono">{formatBytes(note.file_size)}</span>
+          <span className="ml-auto text-slate-600 font-mono">{formatBytes(note.file_size)}</span>
         </div>
       </div>
 
       {/* Card Bottom */}
-      <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-slate-800/80">
+      <div className="flex items-center justify-between gap-3 pt-3.5 border-t border-white/[0.06]">
         <div
           className="flex items-center gap-2.5 overflow-hidden"
           title={
@@ -182,21 +182,21 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
           }
         >
           <div className="relative shrink-0">
-            <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-cyan-400">
+            <div className="w-8 h-8 rounded-full bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-xs font-bold text-cyan-400">
               {initials}
             </div>
             {isVerified && (
               <span
-                className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-slate-950 flex items-center justify-center text-cyan-400"
+                className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#060B14] flex items-center justify-center text-cyan-400"
                 title="Verified Contributor (10+ Notes)"
               >
-                <BadgeCheck size={12} className="fill-cyan-400 text-slate-950" />
+                <BadgeCheck size={12} className="fill-cyan-400 text-[#060B14]" />
               </span>
             )}
           </div>
           <div className="flex flex-col overflow-hidden text-left">
             <div className="flex items-center gap-1">
-              <span className="text-xs font-semibold text-slate-200 truncate max-w-[100px]">
+              <span className="text-xs font-semibold text-slate-300 truncate max-w-[100px]">
                 {uploaderName}
               </span>
               {isVerified && (
@@ -214,7 +214,7 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
         <div className="flex items-center gap-2 shrink-0">
           {isOwner && (
             <button
-              className="p-2 rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-all cursor-pointer"
+              className="p-2 rounded-xl text-red-500 hover:text-red-300 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 transition-all cursor-pointer"
               onClick={handleDelete}
               title="Delete Note"
             >
@@ -223,7 +223,7 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
           )}
 
           <button
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-md shadow-indigo-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white btn-glow active:scale-[0.98] cursor-pointer disabled:opacity-50"
             onClick={handleDownload}
             disabled={downloading}
           >

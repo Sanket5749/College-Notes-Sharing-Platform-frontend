@@ -89,19 +89,19 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200"
+        className="w-full max-w-md gradient-border shadow-2xl shadow-black/60 p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200 inset-glow"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-5 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-5 border-b border-white/[0.07]">
           <h3 className="text-xl font-bold text-slate-100">
             {activeTab === 'login' ? 'Sign In to EduNotes Rcpit' : 'Create Account'}
           </h3>
           <button
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-all cursor-pointer"
+            className="p-1.5 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer"
             onClick={onClose}
             type="button"
           >
@@ -111,12 +111,12 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
 
         <div className="pt-6">
           {/* Tab Switcher */}
-          <div className="flex rounded-xl bg-slate-950 p-1 mb-6 border border-slate-800">
+          <div className="flex rounded-xl bg-black/30 p-1 mb-6 border border-white/[0.06]">
             <button
               className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                 activeTab === 'login'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'btn-glow text-white shadow-md'
+                  : 'text-slate-500 hover:text-slate-300'
               }`}
               onClick={() => setActiveTab('login')}
               type="button"
@@ -126,8 +126,8 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
             <button
               className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all cursor-pointer ${
                 activeTab === 'register'
-                  ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'btn-glow text-white shadow-md'
+                  : 'text-slate-500 hover:text-slate-300'
               }`}
               onClick={() => setActiveTab('register')}
               type="button"
@@ -152,7 +152,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
                 </div>
                 <input
                   type="text"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all"
+                  className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
                   placeholder="e.g. 123456789"
                   value={loginPrn}
                   onChange={(e) => handlePrnInput(e.target.value, setLoginPrn)}
@@ -187,7 +187,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
 
               <button
                 type="submit"
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white btn-glow active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 disabled={loading}
               >
                 <LogIn size={18} />
@@ -201,7 +201,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
                 <label className="text-xs font-semibold text-slate-300 mb-1.5 block">Full Name *</label>
                 <input
                   type="text"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all"
+                  className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
                   placeholder="Sanket Patil"
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
@@ -222,7 +222,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
                 </div>
                 <input
                   type="text"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all"
+                  className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
                   placeholder="e.g. 123456789"
                   value={regPrn}
                   onChange={(e) => handlePrnInput(e.target.value, setRegPrn)}
@@ -237,7 +237,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
               <div>
                 <label className="text-xs font-semibold text-slate-300 mb-1.5 block">Role</label>
                 <select
-                  className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-all cursor-pointer"
+                  className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
                   value={regRole}
                   onChange={(e) => setRegRole(e.target.value)}
                 >
@@ -272,7 +272,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
 
               <button
                 type="submit"
-                className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50"
+                className="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white btn-glow active:scale-[0.98] cursor-pointer disabled:opacity-50"
                 disabled={loading}
               >
                 <UserPlus size={18} />

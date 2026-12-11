@@ -47,7 +47,7 @@ export const SplashScreen = ({ duration = 2500, onFinish }) => {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070A12] select-none transition-all duration-400 ease-in-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060B14] select-none transition-all duration-400 ease-in-out ${
         fadingOut ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
       }`}
       style={{ willChange: 'opacity, transform' }}

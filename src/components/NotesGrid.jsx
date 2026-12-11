@@ -37,7 +37,7 @@ export const NotesGrid = ({
           {isAuthenticated && (
             <div className="flex items-center gap-3">
               <select
-                className="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer"
+                className="bg-white/[0.05] border border-white/[0.08] rounded-xl px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-indigo-500/60 cursor-pointer transition-all hover:bg-white/[0.07]"
                 value={selectedSubject}
                 onChange={(e) => onSelectSubject(e.target.value)}
               >
@@ -54,7 +54,7 @@ export const NotesGrid = ({
 
         {/* Content Area */}
         {!isAuthenticated ? (
-          <div className="text-center py-16 px-6 rounded-3xl bg-gradient-to-b from-slate-900/95 via-slate-900/80 to-slate-950/95 border border-indigo-500/30 backdrop-blur-xl shadow-2xl relative overflow-hidden flex flex-col items-center gap-6">
+          <div className="text-center py-16 px-6 rounded-3xl bg-gradient-to-b from-[#0C1525]/95 via-[#0A1020]/90 to-[#070D1A]/95 border border-indigo-500/20 backdrop-blur-xl shadow-2xl relative overflow-hidden flex flex-col items-center gap-6">
             <div className="absolute -top-24 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
 
             <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 shadow-xl shadow-indigo-500/25 animate-pulse">
@@ -99,7 +99,7 @@ export const NotesGrid = ({
             ))}
           </div>
         ) : notes.length === 0 ? (
-          <div className="text-center py-16 px-6 rounded-3xl bg-slate-900/40 border border-dashed border-slate-800 flex flex-col items-center gap-4">
+          <div className="text-center py-16 px-6 rounded-3xl bg-white/[0.03] border border-dashed border-white/[0.08] flex flex-col items-center gap-4">
             <div className="w-16 h-16 rounded-full bg-indigo-500/10 text-indigo-300 flex items-center justify-center">
               <FolderOpen size={36} />
             </div>

@@ -49,13 +49,13 @@ export const ToastProvider = ({ children }) => {
   const getTypeStyles = (type) => {
     switch (type) {
       case 'success':
-        return 'border-emerald-500/30 bg-slate-900/95';
+        return 'border-emerald-500/25 bg-[#0A1020]/95';
       case 'error':
-        return 'border-red-500/30 bg-slate-900/95';
+        return 'border-red-500/25 bg-[#0A1020]/95';
       case 'warning':
-        return 'border-amber-500/30 bg-slate-900/95';
+        return 'border-amber-500/25 bg-[#0A1020]/95';
       default:
-        return 'border-cyan-500/30 bg-slate-900/95';
+        return 'border-cyan-500/25 bg-[#0A1020]/95';
     }
   };
 
