@@ -194,11 +194,11 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto"
       onClick={handleCancel}
     >
       <div
-        className="w-full max-w-lg gradient-border shadow-2xl shadow-black/60 p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200 inset-glow"
+        className="w-full max-w-lg max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-2rem)] overflow-y-auto gradient-border shadow-2xl shadow-black/60 p-4 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200 inset-glow"
         onClick={(e) => e.stopPropagation()}
       >
 
@@ -405,29 +405,31 @@ export const UploadModal = ({ isOpen, onClose, subjects, onUploaded }) => {
               </label>
 
               <select
-                className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
+                className="w-full min-w-0 max-w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500/60 transition-all cursor-pointer"
                 value={subjectId}
-                onChange={(e) =>
-                  setSubjectId(e.target.value)
-                }
+                onChange={(e) => setSubjectId(e.target.value)}
                 required
               >
                 <option value="">
                   Select subject...
                 </option>
 
-                {filteredSubjects.map((sub) => (
-                  <option
-                    key={sub.id}
-                    value={sub.id}
-                  >
-                    {sub.name}{' '}
-                    {sub.department ===
-                    'Common Engineering'
-                      ? '(FE Common)'
-                      : ''}
+                {filteredSubjects.length ? (
+                  filteredSubjects.map((sub) => {
+                    const id = sub.id ?? sub._id;
+                    if (!id) return null;
+                    return (
+                      <option key={id} value={String(id)}>
+                        {sub.name}
+                        {sub.department === 'Common Engineering' ? ' (FE Common)' : ''}
+                      </option>
+                    );
+                  })
+                ) : (
+                  <option value="" disabled>
+                    No subjects for this branch and semester
                   </option>
-                ))}
+                )}
               </select>
             </div>
           </div>

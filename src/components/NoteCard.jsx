@@ -5,6 +5,48 @@ import { apiClient } from '../services/api';
 import { FileText, Download, Calendar, ArrowDownToLine, Trash2, BadgeCheck } from 'lucide-react';
 import { getBranchBadgeDetails } from '../constants/branches';
 
+const getCloudinaryVersion = (value) => {
+  try {
+    const versionMatch = new URL(value).pathname.match(/\/v(\d+)\//);
+    return versionMatch?.[1] || null;
+  } catch {
+    return null;
+  }
+};
+
+const isPdfDeliveryUrl = (value, originalFileUrl) => {
+  try {
+    const url = new URL(value);
+    return (
+      url.pathname.toLowerCase().endsWith('.pdf') &&
+      getCloudinaryVersion(value) === getCloudinaryVersion(originalFileUrl)
+    );
+  } catch {
+    return false;
+  }
+};
+
+const getAttachmentUrl = (fileUrl, fileName) => {
+  try {
+    const url = new URL(fileUrl);
+    if (url.hostname !== 'res.cloudinary.com' && !url.hostname.endsWith('.cloudinary.com')) {
+      return '';
+    }
+
+    const uploadPathIndex = url.pathname.lastIndexOf('/upload/');
+    if (uploadPathIndex < 0) return '';
+
+    const safeFileName = fileName
+      .replace(/[^a-zA-Z0-9._-]/g, '_')
+      .replace(/\.pdf$/i, '');
+    const uploadPathEnd = uploadPathIndex + '/upload/'.length;
+    url.pathname = `${url.pathname.slice(0, uploadPathEnd)}fl_attachment:${safeFileName}/${url.pathname.slice(uploadPathEnd)}`;
+    return url.toString();
+  } catch {
+    return '';
+  }
+};
+
 export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
   const { user, isAuthenticated } = useAuth();
   const { showToast } = useToast();
@@ -55,8 +97,11 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
     setDownloading(true);
     try {
       const res = await apiClient.get(`/notes/${note.id}/download`);
-      const downloadUrl = res?.data?.download_url || res?.data?.downloadUrl;
       const fileName = res?.data?.fileName || note.file_name || 'notes.pdf';
+      const apiDownloadUrl = res?.data?.download_url || res?.data?.downloadUrl;
+      const downloadUrl = isPdfDeliveryUrl(apiDownloadUrl, note.file_url)
+        ? apiDownloadUrl
+        : getAttachmentUrl(note.file_url, fileName);
 
       if (downloadUrl) {
         // Trigger browser download via a temporary anchor element.
@@ -158,7 +203,7 @@ export const NoteCard = ({ note, onDeleted, onRequireAuth }) => {
         </div>
 
         {/* Meta Row */}
-        <div className="flex items-center gap-4 text-xs text-slate-500 py-3 border-t border-white/[0.05] mb-4">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-500 py-3 border-t border-white/[0.05] mb-4">
           <span className="inline-flex items-center gap-1.5">
             <Calendar size={13} className="text-slate-600" />
             {formatDate(note.created_at)}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from './Toast';
+import { CollegeIdCamera } from './CollegeIdCamera';
 import { X, Eye, EyeOff, LogIn, UserPlus } from 'lucide-react';
 
 export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
@@ -14,6 +15,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
   // Login form state (PRN and Password)
   const [loginPrn, setLoginPrn] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [regCollegeIdImage, setRegCollegeIdImage] = useState(null);
 
   // Register form state (Name, PRN, Role, Password)
   const [regName, setRegName] = useState('');
@@ -22,6 +24,11 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
   const [regRole, setRegRole] = useState('student');
 
   if (!isOpen) return null;
+
+  const closeModal = () => {
+    setRegCollegeIdImage(null);
+    onClose();
+  };
 
   const handlePrnInput = (val, setter) => {
     // Only accept numeric digits up to 9
@@ -45,7 +52,7 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
     try {
       await login(loginPrn, loginPassword);
       showToast('Welcome back! You have successfully signed in.', 'success');
-      onClose();
+      closeModal();
     } catch (err) {
       showToast(err.message || 'Login failed. Please check your PRN and password.', 'error');
     } finally {
@@ -65,6 +72,11 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
       return;
     }
 
+    if (!regCollegeIdImage) {
+      showToast('Capture your R. C. Patel Institute of Technology college ID.', 'warning');
+      return;
+    }
+
     if (regPassword.length < 6) {
       showToast('Password must be at least 6 characters long.', 'warning');
       return;
@@ -77,9 +89,10 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
         prn: regPrn,
         password: regPassword,
         role: regRole,
+        collegeId: regCollegeIdImage,
       });
       showToast('Account registered successfully! Welcome to EduNotes Rcpit.', 'success');
-      onClose();
+      closeModal();
     } catch (err) {
       showToast(err.message || 'Registration failed.', 'error');
     } finally {
@@ -89,20 +102,20 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
-      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto"
+      onClick={closeModal}
     >
       <div
-        className="w-full max-w-md gradient-border shadow-2xl shadow-black/60 p-6 sm:p-8 relative my-8 animate-in fade-in zoom-in-95 duration-200 inset-glow"
+        className="w-full max-w-md max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-2rem)] overflow-y-auto gradient-border shadow-2xl shadow-black/60 p-4 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200 inset-glow"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-5 border-b border-white/[0.07]">
-          <h3 className="text-xl font-bold text-slate-100">
+          <h3 className="min-w-0 pr-2 text-lg sm:text-xl font-bold text-slate-100">
             {activeTab === 'login' ? 'Sign In to EduNotes Rcpit' : 'Create Account'}
           </h3>
           <button
             className="p-1.5 rounded-xl text-slate-500 hover:text-slate-200 hover:bg-white/[0.07] transition-all cursor-pointer"
-            onClick={onClose}
+            onClick={closeModal}
             type="button"
           >
             <X size={18} />
@@ -153,14 +166,14 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
                 <input
                   type="text"
                   className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
-                  placeholder="e.g. 123456789"
+                  placeholder="e.g. 241100001"
                   value={loginPrn}
                   onChange={(e) => handlePrnInput(e.target.value, setLoginPrn)}
                   maxLength={9}
                   required
                 />
                 <span className="text-[11px] text-slate-500 mt-1 block">
-                  Enter the 9-digit Permanent Registration Number issued by college.
+                  Enter your 9-digit college PRN.
                 </span>
               </div>
 
@@ -223,16 +236,18 @@ export const AuthModal = ({ isOpen, onClose, initialTab = 'login' }) => {
                 <input
                   type="text"
                   className="w-full bg-black/40 border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30 focus:bg-black/60 transition-all"
-                  placeholder="e.g. 123456789"
+                  placeholder="e.g. 241100001"
                   value={regPrn}
                   onChange={(e) => handlePrnInput(e.target.value, setRegPrn)}
                   maxLength={9}
                   required
                 />
                 <span className="text-[11px] text-slate-500 mt-1 block">
-                  Your 9-digit Permanent Registration Number is your unique campus identity.
+                  Enter your 9-digit college PRN.
                 </span>
               </div>
+
+              <CollegeIdCamera captured={!!regCollegeIdImage} onCapture={setRegCollegeIdImage} />
 
               <div>
                 <label className="text-xs font-semibold text-slate-300 mb-1.5 block">Role</label>

@@ -14,19 +14,23 @@ import { AI_PROVIDERS, getProvider } from '../constants/aiProviders';
 import { useToast } from './Toast';
 
 const STORAGE_KEY = 'edunotes_ai_settings';
+const DEFAULT_PROVIDER = 'openrouter';
 
 const loadSettings = () => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { provider: 'groq', apiKey: '', model: '' };
+    if (!raw) return { provider: DEFAULT_PROVIDER, apiKey: '', model: '' };
     const parsed = JSON.parse(raw);
+    if (parsed.provider !== DEFAULT_PROVIDER) {
+      return { provider: DEFAULT_PROVIDER, apiKey: '', model: '' };
+    }
     return {
-      provider: parsed.provider || 'groq',
+      provider: DEFAULT_PROVIDER,
       apiKey: parsed.apiKey || '',
-      model: parsed.model || '',
+      model: typeof parsed.model === 'string' && parsed.model.endsWith(':free') ? parsed.model : '',
     };
   } catch {
-    return { provider: 'groq', apiKey: '', model: '' };
+    return { provider: DEFAULT_PROVIDER, apiKey: '', model: '' };
   }
 };
 
@@ -80,6 +84,26 @@ export const AiTutor = ({ isOpen, onClose }) => {
     });
   };
 
+  const fetchModels = async () => {
+    const res = await apiClient.post('/ai/models', {
+      provider: settings.provider,
+      apiKey: settings.apiKey.trim(),
+    });
+    const nextModels = Array.isArray(res?.models) ? res.models : [];
+
+    if (!nextModels.length) {
+      throw new Error(`No models are available for this ${provider.name} API key.`);
+    }
+
+    const selectedModel = nextModels.some((item) => item.id === settings.model)
+      ? settings.model
+      : nextModels[0].id;
+
+    setModels(nextModels);
+    updateSettings({ model: selectedModel });
+    return { models: nextModels, selectedModel };
+  };
+
   const handleLoadModels = async () => {
     if (!settings.apiKey.trim()) {
       showToast(`Paste your ${provider.name} API key first.`, 'warning');
@@ -88,18 +112,7 @@ export const AiTutor = ({ isOpen, onClose }) => {
 
     setLoadingModels(true);
     try {
-      const res = await apiClient.post('/ai/models', {
-        provider: settings.provider,
-        apiKey: settings.apiKey.trim(),
-      });
-      const nextModels = res?.models || [];
-      setModels(nextModels);
-
-      const stillValid = nextModels.some((item) => item.id === settings.model);
-      if (!stillValid && nextModels[0]) {
-        updateSettings({ model: nextModels[0].id });
-      }
-
+      const { models: nextModels } = await fetchModels();
       showToast(`Loaded ${nextModels.length} ${provider.name} models.`, 'success');
     } catch (err) {
       setModels([]);
@@ -112,28 +125,27 @@ export const AiTutor = ({ isOpen, onClose }) => {
   const handleSend = async (e) => {
     e.preventDefault();
     const text = input.trim();
-    if (!text || sending) return;
+    if (!text || sending || loadingModels) return;
 
     if (!settings.apiKey.trim()) {
       showToast('Paste your API key to chat with the model.', 'warning');
       return;
     }
 
-    if (!settings.model) {
-      showToast('Load models and pick one before chatting.', 'warning');
-      return;
-    }
-
-    const nextMessages = [...messages, { role: 'user', content: text }];
-    setMessages(nextMessages);
-    setInput('');
     setSending(true);
 
     try {
+      const { selectedModel } = settings.model
+        ? { selectedModel: settings.model }
+        : await fetchModels();
+      const nextMessages = [...messages, { role: 'user', content: text }];
+      setMessages(nextMessages);
+      setInput('');
+
       const res = await apiClient.post('/ai/chat', {
         provider: settings.provider,
         apiKey: settings.apiKey.trim(),
-        model: settings.model,
+        model: selectedModel,
         messages: nextMessages,
       });
 
@@ -190,7 +202,7 @@ export const AiTutor = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        <div className="px-4 sm:px-5 py-4 border-b border-white/[0.06] space-y-3 overflow-y-auto shrink-0">
+        <div className="px-4 sm:px-5 py-4 border-b border-white/[0.06] space-y-3 overflow-y-auto max-h-[40vh] sm:max-h-[45vh] shrink-0">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-2">Provider</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -286,6 +298,9 @@ export const AiTutor = ({ isOpen, onClose }) => {
             <label className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5 block">
               Model
             </label>
+            <p className="text-[11px] text-slate-500 mb-1.5">
+              Only models marked free are available.
+            </p>
             <select
               value={settings.model}
               onChange={(e) => updateSettings({ model: e.target.value })}
@@ -303,13 +318,14 @@ export const AiTutor = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        <div ref={listRef} className="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
+        <div ref={listRef} className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-4 space-y-3">
           {messages.length === 0 && (
             <div className="h-full min-h-[180px] flex flex-col items-center justify-center text-center px-6">
               <Bot size={28} className="text-indigo-400 mb-2" />
               <p className="text-sm font-semibold text-slate-200">Ask anything about your subjects</p>
               <p className="text-xs text-slate-500 mt-1 max-w-sm">
-                Pick a provider, paste the key from the link above, load models, then start chatting.
+                Paste your OpenRouter API key, choose a free model, then ask a question. Free model
+                availability and rate limits are set by OpenRouter.
               </p>
             </div>
           )}
@@ -341,7 +357,7 @@ export const AiTutor = ({ isOpen, onClose }) => {
           )}
         </div>
 
-        <form onSubmit={handleSend} className="p-3 sm:p-4 border-t border-white/[0.07] bg-[#070D1A]/80">
+        <form onSubmit={handleSend} className="shrink-0 p-3 sm:p-4 border-t border-white/[0.07] bg-[#070D1A]/80">
           <div className="flex items-end gap-2">
             <textarea
               value={input}
@@ -358,7 +374,7 @@ export const AiTutor = ({ isOpen, onClose }) => {
             />
             <button
               type="submit"
-              disabled={sending || !input.trim()}
+              disabled={sending || loadingModels || !input.trim()}
               className="h-11 w-11 rounded-xl btn-glow text-white flex items-center justify-center cursor-pointer disabled:opacity-50"
             >
               <Send size={16} />

@@ -77,13 +77,14 @@ export const AuthProvider = ({ children }) => {
     throw new Error(res?.message || 'Login failed.');
   };
 
-  const register = async ({ name, prn, password, role }) => {
-    const res = await apiClient.post('/auth/register', {
-      name: name.trim(),
-      prn: prn.trim(),
-      password,
-      role: role || 'student',
-    });
+  const register = async ({ name, prn, password, role, collegeId }) => {
+    const body = new FormData();
+    body.append('name', name.trim());
+    body.append('prn', prn.trim());
+    body.append('password', password);
+    body.append('role', role || 'student');
+    body.append('collegeId', collegeId, 'college-id.jpg');
+    const res = await apiClient.upload('/auth/register', body);
 
     if (res?.data?.token && res?.data?.user) {
       setToken(res.data.token);
